@@ -52,9 +52,11 @@ public class SelfProductService implements ProductService {
         // first set the internal object "category" and update prod with the saved category and then create prod,
         // AND hence need to check if the category already exists in the database or not, if not then create it and then set it to the product and then save the product
         Category category = product.getCategory();
+
         Optional<Category> categoryOptional = categoryRepository.findByTitle(category.getTitle());
+
         if(categoryOptional.isEmpty()){
-            Category savedCategory = categoryRepository.save(category);
+            Category savedCategory = categoryRepository.save(category); // now this cat has id associated but earlier it did not have id associated
             product.setCategory(savedCategory);
         }
 
