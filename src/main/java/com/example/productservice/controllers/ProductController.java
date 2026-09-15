@@ -14,14 +14,20 @@ import java.util.List;
 public class ProductController {
 
     private ProductService productService;
-    public ProductController(@Qualifier("selfProductService") ProductService productService) {
+    public ProductController(ProductService productService) {
         this.productService = productService;
     }
 
 
     @GetMapping("/{productId}")
     public Product getSingleProduct(@PathVariable Long productId) throws ProductNotFoundException {
-        return productService.getSingleProduct(productId);
+
+        System.out.println("DEBUG");
+
+        Product product = productService.getSingleProduct(productId);
+        product.setTitle(product.getTitle() + " - modified by controller"); // now here we changed the title
+        return product; // but we are returning the same object reference of product which is returned by the service layer
+        // , so the test case will pass because we are checking the reference of the object and not the value of the object
     }
 
     @GetMapping
